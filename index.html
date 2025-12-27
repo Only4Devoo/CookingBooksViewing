@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Digital cookbook library - Read cooking and recipe PDFs online">
+    <title>My Digital Cookbook</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👨‍🍳 My Digital Cookbook</h1>
+            <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </header>
+
+        <main>
+            <!-- 
+                HOW TO ADD NEW RECIPE BOOKS:
+                1. Place your PDF file in the 'books/' folder
+                2. Add a new <div class="book-card"> below
+                3. Update href with: reader.html?book=books/yourfile.pdf
+                4. Change title and description
+                5. Choose a fitting emoji: 🍕🍰🥗🍜🥘🍱🌮🍛🥙🍲
+            -->
+            <div class="book-grid">
+                
+                <div class="book-card">
+                    <a href="reader.html?book=books/around-world.pdf">
+                        <div class="book-icon">🍝</div>
+                        <h2>Around-The-World CookBook</h2>
+                        <p>Explore cuisines from around the globe with authentic recipes</p>
+                    </a>
+                </div>
+
+                <div class="book-card">
+                    <a href="reader.html?book=books/merry-book.pdf">
+                        <div class="book-icon">🥐</div>
+                        <h2>Merry CookingBook</h2>
+                        <p>Seasonal recipes and festive dishes for joyful gatherings</p>
+                    </a>
+                </div>
+
+                <div class="book-card">
+                    <a href="reader.html?book=books/soul-fuel.pdf">
+                        <div class="book-icon">🥗</div>
+                        <h2>Soul Fueling Cooking</h2>
+                        <p>Nutritious recipes for balanced, wholesome everyday meals</p>
+                    </a>
+                </div>
+
+                <div class="book-card">
+                    <a href="reader.html?book=books/balanced-bites.pdf">
+                        <div class="book-icon">🍰</div>
+                        <h2>Balanced Bites</h2>
+                        <p>Delicious and sweet treats for every occasion</p>
+                    </a>
+                </div>
+
+               
+                <!-- Add more cookbooks by copying the structure above -->
+
+            </div>
+        </main>
+
+        <footer>
+            <p>Bon Appétit! Happy cooking and exploring delicious recipes 🍴</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

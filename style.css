@@ -1,0 +1,505 @@
+/* ========================================
+   CSS Variables for Cooking Theme
+   Light mode uses warm, appetizing colors
+   Dark mode uses sophisticated kitchen tones
+   ======================================== */
+:root {
+    --bg-primary: #fefaf6;
+    --bg-secondary: #fff8f0;
+    --text-primary: #2d1f1a;
+    --text-secondary: #6b4e3d;
+    --accent: #e67e22;
+    --accent-hover: #d35400;
+    --border: #f0d9c8;
+    --shadow: rgba(230, 126, 34, 0.15);
+    --hover-bg: #ffe8d6;
+    --chef-red: #c0392b;
+    --olive-green: #27ae60;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #1a1410;
+    --bg-secondary: #2d2419;
+    --text-primary: #f5e6d3;
+    --text-secondary: #c4a57b;
+    --accent: #f39c12;
+    --accent-hover: #e67e22;
+    --border: #3d2f24;
+    --shadow: rgba(243, 156, 18, 0.2);
+    --hover-bg: #3d2f24;
+    --chef-red: #e74c3c;
+    --olive-green: #2ecc71;
+}
+
+/* ========================================
+   Reset and Base Styles
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    /* System fonts with serif fallback for cooking elegance */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Georgia", serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   Homepage Layout
+   ======================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0 1.5rem;
+    border-bottom: 3px double var(--accent);
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+/* Decorative cooking element */
+header::after {
+    content: '🍳';
+    position: absolute;
+    bottom: -1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    background: var(--bg-primary);
+    padding: 0 1rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+    text-shadow: 1px 1px 0 var(--shadow);
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem 0 1rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-top: 3rem;
+    border-top: 2px solid var(--border);
+    font-style: italic;
+}
+
+/* ========================================
+   Theme Toggle Button (Styled as Kitchen Element)
+   ======================================== */
+#theme-toggle {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+    color: white;
+    border: 2px solid var(--accent-hover);
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px var(--shadow);
+    -webkit-tap-highlight-color: transparent;
+}
+
+#theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+#theme-toggle:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   Recipe Book Grid
+   ======================================== */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 1rem 0;
+}
+
+.book-card {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative corner accent */
+.book-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, transparent 50%, var(--accent) 50%);
+    opacity: 0.1;
+}
+
+.book-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 8px 20px var(--shadow);
+    border-color: var(--accent);
+}
+
+.book-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.book-icon {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    filter: drop-shadow(2px 2px 4px var(--shadow));
+}
+
+.book-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -0.3px;
+}
+
+.book-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    text-align: center;
+    font-style: italic;
+}
+
+/* ========================================
+   PDF Reader Page (Recipe Viewer)
+   ======================================== */
+.reader-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.reader-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(to right, var(--bg-secondary), var(--bg-primary));
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 2px 8px var(--shadow);
+    flex-shrink: 0;
+}
+
+#book-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--accent);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    margin: 0 1rem;
+    letter-spacing: 0.3px;
+}
+
+.back-btn {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+    color: white;
+    padding: 0.6rem 1.4rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px var(--shadow);
+    -webkit-tap-highlight-color: transparent;
+    border: none;
+}
+
+.back-btn:hover {
+    transform: translateX(-3px);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.back-btn:active {
+    transform: translateX(-1px);
+}
+
+/* ========================================
+   PDF Viewer Container
+   ======================================== */
+.reader-main {
+    flex: 1;
+    height: calc(100vh - 70px);
+    background: var(--bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+#pdf-object,
+#pdf-iframe {
+    display: block;
+    border: none;
+    background: var(--bg-primary);
+}
+
+.reader-main p {
+    padding: 2rem;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+}
+
+.reader-main a {
+    color: var(--accent);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.reader-main a:hover {
+    color: var(--accent-hover);
+}
+
+/* ========================================
+   Loading Overlay (Kitchen Theme)
+   ======================================== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Cooking pot spinner */
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid var(--border);
+    border-top-color: var(--accent);
+    border-right-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1.2s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-overlay p {
+    margin-top: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Add cooking animation to loading text */
+.loading-overlay p::after {
+    content: '...';
+    animation: dots 1.5s steps(3, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: ''; }
+    40% { content: '.'; }
+    60% { content: '..'; }
+    80%, 100% { content: '...'; }
+}
+
+/* ========================================
+   Mobile Optimizations
+   ======================================== */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+    
+    header::after {
+        font-size: 1.25rem;
+        bottom: -1rem;
+    }
+    
+    .book-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .book-card {
+        padding: 1.75rem 1.25rem;
+    }
+    
+    .book-icon {
+        font-size: 3.5rem;
+    }
+    
+    #theme-toggle {
+        padding: 0.5rem 1rem;
+        font-size: 1.1rem;
+    }
+    
+    .reader-header {
+        padding: 0.75rem 1rem;
+    }
+    
+    #book-title {
+        font-size: 1rem;
+    }
+    
+    .back-btn {
+        padding: 0.5rem 1.1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Touch-friendly cooking interface */
+@media (max-width: 768px) {
+    .book-card {
+        min-height: 140px;
+    }
+    
+    #theme-toggle,
+    .back-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* ========================================
+   Print Styles (Recipe Printing)
+   ======================================== */
+@media print {
+    .reader-header,
+    .loading-overlay,
+    #theme-toggle {
+        display: none;
+    }
+    
+    .reader-main {
+        height: auto;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+}
+
+/* ========================================
+   Reduced Motion Support
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ========================================
+   Additional Cooking Theme Elements
+   ======================================== */
+
+/* Subtle recipe pattern background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 50%, var(--shadow) 1px, transparent 1px),
+        radial-gradient(circle at 80% 80%, var(--shadow) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: -1;
+}
+/* ========================================
+   Mobile/Desktop PDF Viewer Toggle
+   ======================================== */
+
+/* Hide mobile viewer by default (desktop) */
+.mobile-pdf {
+    display: none;
+}
+
+.desktop-pdf {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* On mobile devices, show Google Docs viewer */
+@media only screen and (max-width: 768px) {
+    .mobile-pdf {
+        display: block;
+        width: 100%;
+        height: 100%;
+        /* Enable momentum scrolling on iOS */
+        -webkit-overflow-scrolling: touch;
+        overflow: auto;
+    }
+    
+    .desktop-pdf {
+        display: none;
+    }
+    
+    #mobile-iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+}

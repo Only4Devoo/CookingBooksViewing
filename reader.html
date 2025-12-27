@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read your recipe book online">
+    <title>Recipe Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="reader-container">
+        <header class="reader-header">
+            <a href="index.html" class="back-btn" aria-label="Back to cookbook library">← Kitchen</a>
+            <span id="book-title">Loading recipe...</span>
+            <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </header>
+
+        <main class="reader-main" style="height: calc(100vh - 70px); overflow: hidden;">
+    <iframe 
+        id="pdf-iframe" 
+        src="" 
+        width="100%" 
+        height="100%" 
+        style="border: none; display: block;">
+    </iframe>
+</main>
+
+        <div class="loading-overlay" id="loading">
+            <div class="spinner"></div>
+            <p>Preparing your recipes</p>
+        </div>
+    </div>
+
+    <!-- PDF.js library -->
+    <script src="script.js"></script>
+</body>
+</html>
